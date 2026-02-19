@@ -31,13 +31,13 @@ export default function NavBar() {
       </div>
       <div className="w-auto flex justify-start items-center gap-5">
         <Link
-          to="/login"
+          to="/auth/login"
           className="text-xs font-semibold text-black cursor-pointer"
         >
           LOG IN
         </Link>
         <Button variant="default" size="sm" className="text-xs bg-[#f87941]">
-          <Link to="/register">GET STARTED</Link>
+          <Link to="/auth/register">GET STARTED</Link>
         </Button>
       </div>
     </nav>
