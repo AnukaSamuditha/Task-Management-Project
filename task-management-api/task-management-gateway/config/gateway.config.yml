@@ -6,10 +6,22 @@ admin:
 apiEndpoints:
   api:
     host: localhost
-    paths: '/ip'
+    paths: "/ip"
+  auth:
+    methods: "HEAD,GET,POST,PUT,PATCH,DELETE,OPTIONS"
+    host: localhost
+    paths: "/auth*"
+  tasks:
+    methods: "HEAD,GET,POST,PUT,PATCH,DELETE,OPTIONS"
+    host: localhost
+    paths: "/tasks*"
 serviceEndpoints:
   httpbin:
-    url: 'https://httpbin.org'
+    url: "https://httpbin.org"
+  authService:
+    url: "http://localhost:5000"
+  taskService:
+    url: "http://localhost:5001"
 policies:
   - basic-auth
   - cors
@@ -19,14 +31,52 @@ policies:
   - oauth2
   - proxy
   - rate-limit
+  - jwt
 pipelines:
   default:
     apiEndpoints:
       - api
     policies:
-    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
-    # - key-auth:
+      # - key-auth:
       - proxy:
           - action:
-              serviceEndpoint: httpbin 
+              serviceEndpoint: httpbin
+              changeOrigin: true
+  auth:
+    apiEndpoints:
+      - auth
+    policies:
+      # - key-auth:
+      - cors:
+          - action:
+              origin: ${CLIENT_PREFIX}
+              credentials: true
+      - rate-limit:
+          - action:
+              max: 10
+              windowMs: 60000
+      - proxy:
+          - action:
+              serviceEndpoint: authService
+              changeOrigin: true
+  tasks:
+    apiEndpoints:
+      - tasks
+    policies:
+      # - key-auth:
+      - cors:
+          - action:
+              origin: ${CLIENT_PREFIX}
+              credentials: true
+      - rate-limit:
+          - action:
+              max: 30
+              windowMs: 60000
+      - jwt:
+          - action:
+              secretOrPublicKey: ${AUTH_KEY}
+              checkCredentialExistence: false
+      - proxy:
+          - action:
+              serviceEndpoint: taskService
               changeOrigin: true

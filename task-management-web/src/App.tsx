@@ -11,6 +11,11 @@ import AuthLayout from "./pages/auth/AuthLayout";
 import RegisterPage from "./pages/auth/register";
 import LoginPage from "./pages/auth/login";
 import VerifyEmail from "./pages/auth/verify";
+import DashboardLayout from "./pages/dashboard/DashboardLayout";
+import MyTaskPage from "./pages/dashboard/myTasks";
+import Task from "./pages/dashboard/task";
+import UpdateTaskPage from "./pages/dashboard/updateTask";
+import CreateTaskPage from "./pages/dashboard/create";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -25,7 +30,15 @@ const router = createBrowserRouter(
         <Route path="register" element={<RegisterPage />} />
         <Route path="register/verify" element={<VerifyEmail />} />
       </Route>
-    </>
+
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route index element={<MyTaskPage />} />
+        <Route path="my-tasks" element={<MyTaskPage />} />
+        <Route path="create" element={<CreateTaskPage />} />
+        <Route path=":id" element={<Task />} />
+        <Route path=":id/update" element={<UpdateTaskPage />} />
+      </Route>
+    </>,
   ),
 );
 
