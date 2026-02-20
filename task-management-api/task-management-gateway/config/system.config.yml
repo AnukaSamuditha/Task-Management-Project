@@ -1,4 +1,7 @@
 # Core
+dotEnv:
+  enabled: true
+
 db:
   redis:
     emulate: true

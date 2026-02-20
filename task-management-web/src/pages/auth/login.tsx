@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import axiosInstance from "@/providers/axios";
 import { loginSchema } from "@/schemas";
+import { useAuthStore } from "@/stores/auth.store";
 import { useUserStore } from "@/stores/user.store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -47,13 +48,15 @@ export default function LoginPage() {
       return res.data;
     },
     onSuccess: (data) => {
+      useAuthStore.getState().setAccessToken(data?.accessToken)
       useUserStore.getState().setUser(data?.user);
       toast.success("Login successfull");
       reset();
       navigate("/");
     },
     onError: (error) => {
-      toast.error("Error logging : " + error.message);
+      console.log("Error in login",error)
+      toast.error("Error login : " + error.message);
       reset();
     },
   });
@@ -63,8 +66,8 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="w-full h-auto flex justify-center items-center bg-[#f8f6fc] pb-8">
-      <div className="lg:w-[30%] h-full flex flex-col gap-5 justify-center items-center pt-8">
+    <section className="w-full h-screen flex justify-start lg:justify-center lg:items-center items-start  bg-[#f8f6fc] pb-8 px-4">
+      <div className="lg:w-[30%] md:w-[30%] w-full h-full flex flex-col gap-5 justify-start lg:justify-center md:justify-center items-center pt-8">
         <div className="flex justify-start items-center gap-2">
           <div className="w-5 h-5 flex justify-center items-center">
             <svg

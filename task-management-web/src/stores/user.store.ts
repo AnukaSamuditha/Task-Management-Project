@@ -7,7 +7,7 @@ export const useUserStore = create<UserState>()(
     (set) => ({
       user: null,
       hasHydrated: false,
-
+      
       setUser: (user) => set({ user }),
 
       logout: () =>
